@@ -6,12 +6,12 @@ public:
         for(int i = 0; i < n; i++)
             dp[0] = 0;
         for(int am = 0; am <= amount; am++){
-            for(int i = n-1; i >=0; i--){
+            for(int i = 0; i < n; i++){
                 if(am >= coins[i]){
                     dp[am] = min(dp[am] , 1+dp[am-coins[i]]);
 
                 }
-                dp[am] = min(dp[am], 1+dp[am] );
+                // dp[am] = min(dp[am], 1+dp[am] );
             }
         }
 
