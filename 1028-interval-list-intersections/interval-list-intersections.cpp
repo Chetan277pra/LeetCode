@@ -1,35 +1,23 @@
 class Solution {
-
 public:
-    vector<vector<int>> intervalIntersection(vector<vector<int>>& a,
-                                             vector<vector<int>>& b) {
-        vector<vector<int>> ans;
-        int n = a.size();
-        int m = b.size();
-
-        for (int i = 0; i < n; i++) {
-            for (int j = i; j < m; j++) {
-                vector<int> temp(2, 0);
-                temp[0] = max(a[i][0], b[j][0]);
-                temp[1] = min(a[i][1], b[j][1]);
-                if (temp[0] > temp[1])
-                    continue;
-                ans.push_back(temp);
-            }
-        }
-
-        for (int i = 0; i < m; i++) {
-            for (int j = i; j < n; j++) {
-                vector<int> temp(2, 0);
-                temp[0] = max(a[j][0], b[i][0]);
-                temp[1] = min(a[j][1], b[i][1]);
-                if (temp[0] > temp[1])
-                    continue;
-                ans.push_back(temp);
-            }
-        }
-        sort(ans.begin() , ans.end());
-        ans.erase(unique(ans.begin() , ans.end()),ans.end());
-        return ans;
+    vector<vector<int>> intervalIntersection(vector<vector<int>>& f, vector<vector<int>>& s) {
+           int first = 0, second = 0;
+           int n = f.size();
+           int m = s.size();
+           vector<vector<int>> ans;
+           while(first < n and second < m){
+              int ff = f[first][0];
+              int fs = f[first][1];
+              int sf = s[second][0];
+              int ss = s[second][1];
+              int sss = max(ff , sf);
+              int fff = min(fs , ss);
+              if(sss <= fff){
+                ans.push_back({sss,fff});
+              }
+              if(fs < ss) first++;
+              else second++;
+           }
+           return ans;
     }
 };
