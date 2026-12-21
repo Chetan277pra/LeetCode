@@ -1,31 +1,28 @@
 class Solution {
 public:
+    int mod = 1e9 + 7;
     int sumSubarrayMins(vector<int>& arr) {
         long long ans = 0;
-        long long mod = 1e9 + 7;
-        int n = arr.size();
-        vector<int> nse(n) , pse(n);
         stack<int> st;
+        int n = arr.size();
+        vector<int> nse(n , n) , pse(n , -1);
+
         for(int i = n-1; i >= 0; i--){
-            while(!st.empty() and arr[st.top()] > arr[i])
-            st.pop();
-            if(st.empty()) nse[i] = n;
-            else nse[i] = st.top();
+            while(!st.empty() and arr[st.top()] >= arr[i]) st.pop();
+            if(!st.empty()) nse[i] = st.top();
             st.push(i);
         }
-        st = stack<int> {};
+
+        while(!st.empty()) st.pop();
+
         for(int i = 0; i < n; i++){
-            while(!st.empty() and arr[st.top()]  >= arr[i])
-            st.pop();
-            if(st.empty()) pse[i] = -1;
-            else pse[i] = st.top();
+            while(!st.empty() and arr[st.top()] > arr[i]) st.pop();
+            if(!st.empty()) pse[i] = st.top();
             st.push(i);
         }
         for(int i = 0; i < n; i++){
-           
-            long long ways = 1LL * (i - pse[i]) * (nse[i] - i);
-            ans = (ans + (ways % mod) * arr[i]) % mod;
+            ans = (ans + 1ll*arr[i]*( (nse[i]-i) *(i - pse[i]))%mod)%mod;
         }
-        return (int)ans;
+        return ans;
     }
 };
